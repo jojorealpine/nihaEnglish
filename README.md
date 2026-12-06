@@ -1,12 +1,13 @@
-# Niha English — Role Playing, Osho’s Letters & Emotion Cards
+# Niha English — Role Playing, Osho’s Letters, Emotion Cards & Grammar
 
 사이트 : https://jojorealpine.github.io/nihaEnglish/
 
-GitHub Pages 정적 웹사이트. 메인 화면 `index.html`의 세 카드에서 원하는 학습 화면으로 이동합니다.
+GitHub Pages 정적 웹사이트. 메인 화면 `index.html`의 네 카드에서 원하는 학습 화면으로 이동합니다.
 
 - **Role Playing** (`roleplay.html`): 12가지 상황의 핵심 표현 118개와 대화 케이스 39개. 상대의 말을 듣고 직접 답한 뒤 힌트와 답변 예시를 확인합니다.
 - **Osho’s Letters** (`letters.html`): 편지 본문, 해석, 단어와 표현을 공부하고 문장별 MP3를 듣습니다.
 - **Emotion Cards** (`emotions.html`): 감정 형용사 30개, 내면 표현 12개, 명상 후 대화 예시와 5단계 스피킹 연습을 제공합니다.
+- **Grammar** (`grammar.html`): 한 페이지에서 ① 주어·동사·목적어 조립과 변형 ② 다른 문장 형태와 조건·가정 ③ 시제와 동사 형태를 연결해 배웁니다. 각 항목은 카테고리·짧은 한영 예문을 먼저 보여주고 펼치면 설명·구조·추가 예문을 표시합니다. 콘텐츠는 `js/grammar-data.js`, 화면 동작은 `js/grammar.js`, 전용 스타일은 `css/grammar.css`에서 관리합니다.
 
 편지 페이지 상단의 **365편 텍스트 링크 목차**에서 편지를 선택합니다. 50편씩 8개 구간으로 나누고 번호 검색으로 바로 찾을 수 있습니다. 본문이 있는 편지는 진한 글씨, 준비 중인 편지는 회색으로 표시하며 현재 편지에는 밑줄을 표시합니다. **Letter 1 (1962 / 1)**은 20개, **Letter 2 (1962 / 2)**는 14개 문장/구절로 구성됩니다. 스캔 자료에서 추가한 Letter 3~7도 같은 형식으로 핵심 문구, 단어·표현, 문장별 해석·해설·문법, 전체 번역을 제공합니다. 본문에는 문장 번호를 표시하지 않습니다. 문장 클릭 즉시 MP3를 재생하며 파일이 없으면 브라우저 음성을 사용합니다. **전체 듣기** 버튼은 선택한 편지의 `script_all.mp3`를 재생합니다.
 
@@ -24,7 +25,7 @@ GitHub Pages 정적 웹사이트. 메인 화면 `index.html`의 세 카드에서
 
 ```text
 nihaEnglish/
-  index.html            # 세 학습 메뉴를 선택하는 메인
+  index.html            # 네 학습 메뉴를 선택하는 메인
   letters.html          # 기존 편지 학습 화면
   roleplay.html         # 상황별 표현과 역할 연습 화면
   emotions.html         # 감정카드와 말하기 패턴 학습 화면
