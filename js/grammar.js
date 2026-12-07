@@ -1,4 +1,5 @@
 import { grammarSections } from './grammar-data.js';
+import './grammar-practice.js';
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const diagram = `
@@ -13,7 +14,7 @@ const diagram = `
 
 document.querySelector('#grammar-toc').innerHTML = grammarSections.map((section, i) => `
   <a href="#${section.id}"><span>${String(i + 1).padStart(2, '0')}</span><span>${escape(section.title)}<small>${escape(section.subtitle)}</small></span></a>
-`).join('');
+`).join('') + '<a href="#practice"><span>06</span><span>문장 끊기 연습<small>주어·동사·목적어 찾기 · 20문항</small></span></a>';
 
 document.querySelector('#grammar-lessons').innerHTML = grammarSections.map((section, i) => `
   <section class="grammar-section" id="${section.id}" aria-labelledby="title-${section.id}">
@@ -39,6 +40,14 @@ document.querySelector('#grammar-lessons').innerHTML = grammarSections.map((sect
             <div class="grammar-topic-body">
               <p>${escape(topic.text)}</p>
               <p class="grammar-pattern">${escape(topic.pattern)}</p>
+              ${topic.table ? `
+                <div class="grammar-table-wrap" role="region" aria-label="${escape(topic.table.caption)}" tabindex="0">
+                  <table class="grammar-table">
+                    <caption>${escape(topic.table.caption)}</caption>
+                    <thead><tr>${topic.table.headers.map(header => `<th scope="col">${escape(header)}</th>`).join('')}</tr></thead>
+                    <tbody>${topic.table.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${escape(cell)}</th>` : `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+                  </table>
+                </div>` : ''}
               ${topic.examples.map(example => `
                 <div class="grammar-example">
                   <p class="english" lang="en">${escape(example[0])}</p>
@@ -52,9 +61,10 @@ document.querySelector('#grammar-lessons').innerHTML = grammarSections.map((sect
   </section>`).join('');
 
 const validIds = new Set(grammarSections.flatMap(section => [section.id, ...section.groups.map(group => group.id)]));
+validIds.add('practice');
 const previousSteps = { 'step-1': 'sentence', 'step-2': 'subject', 'step-3': 'verb', 'step-4': 'patterns', 'step-5': 'expand', 'step-6': 'patterns', 'step-7': 'transform', 'step-8': 'conditions' };
 function markCurrent(id) {
-  const section = grammarSections.find(section => section.id === id || section.groups.some(group => group.id === id));
+  const section = id === 'practice' ? { id: 'practice' } : grammarSections.find(section => section.id === id || section.groups.some(group => group.id === id));
   document.querySelectorAll('#grammar-toc a').forEach(link => {
     if (section && link.hash === `#${section.id}`) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
