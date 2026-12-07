@@ -53,6 +53,7 @@
 .grammar-topic-body { padding: 3px 20px 18px; font-size: 14px; }
 .grammar-pattern { padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--light); font-weight: 650; overflow-wrap: anywhere; }
 .grammar-example { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.grammar-more-examples { margin: 22px 0 8px; font-size: 13px; color: var(--accent); }
 .grammar-example p { margin: 0; }
 .grammar-example .english { font-size: 16px; overflow-wrap: anywhere; }
 .grammar-example .korean { color: var(--muted); font-size: 13px; margin-top: 2px; }

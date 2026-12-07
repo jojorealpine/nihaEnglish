@@ -1,3 +1,5 @@
+import { grammarExtraExamples } from './grammar-extra-examples.js';
+
 // 짧은 예문은 접힌 상태에서도 보이고, 나머지 설명은 펼쳤을 때 표시합니다.
 const topic = (title, preview, korean, text, pattern, examples, tip) => ({ title, preview, korean, text, pattern, examples, tip });
 export const grammarSections = [
@@ -149,3 +151,13 @@ export const grammarSections = [
   }
 
 ];
+
+// 원래 예문을 보존하면서 각 항목의 추가 예문을 뒤에 연결합니다.
+for (const section of grammarSections) {
+  for (const group of section.groups) {
+    for (const item of group.topics) {
+      item.originalExampleCount = item.examples.length;
+      item.examples.push(...(grammarExtraExamples[`${group.id}/${item.title}`] || []));
+    }
+  }
+}

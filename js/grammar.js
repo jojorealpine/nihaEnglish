@@ -48,7 +48,8 @@ document.querySelector('#grammar-lessons').innerHTML = grammarSections.map((sect
                     <tbody>${topic.table.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${escape(cell)}</th>` : `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
                   </table>
                 </div>` : ''}
-              ${topic.examples.map(example => `
+              ${topic.examples.map((example, exampleIndex) => `
+                ${exampleIndex === topic.originalExampleCount ? '<h4 class="grammar-more-examples">추가 예문 5개</h4>' : ''}
                 <div class="grammar-example">
                   <p class="english" lang="en">${escape(example[0])}</p>
                   <p class="korean">${escape(example[1])}</p>
